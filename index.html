@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Abhishek Dunakhe — Software Engineer</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4efe5;--surface:#fffaf1;--ink:#49372e;--muted:#62574d;--sage:#879b83;--amber:#e6a23c;--line:#d9d1c1;--chip:#e8ede2;--shadow:0 25px 65px #49372e24;--panel:#e3e9dc}
+[data-theme="dark"]{--bg:#201c19;--surface:#302923;--ink:#fff3df;--muted:#d1c2b2;--line:#625447;--chip:#384337;--shadow:0 25px 65px #0006;--panel:#354034}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 10%,#879b832d,transparent 45%),radial-gradient(ellipse at 90% 90%,#e6a23c20,transparent 40%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
+button,a{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.shell{width:min(1040px,calc(100% - 48px));margin:auto;padding:38px 0 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:54px}
+.brand{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:750}
+.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#49372e;color:#f5e5c8;font-family:Georgia,serif;font-size:18px;letter-spacing:0}
+.theme{position:relative;display:flex;align-items:center;width:82px;height:40px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:30px;color:var(--ink)}
+.theme span{width:36px;display:grid;place-items:center;z-index:1}
+.theme .slider{position:absolute;left:4px;top:4px;width:32px;height:30px;background:#e6a23c55;border-radius:20px;transition:transform .25s}
+[data-theme="dark"] .slider{transform:translateX(40px)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.22em;font-weight:750;color:var(--muted);margin:0 0 16px}
+.scene{perspective:1600px}
+.card{display:grid;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface);display:grid;grid-template-columns:34% 66%;min-width:0}
+.back{transform:rotateY(180deg)}
+.art{position:relative;overflow:hidden;min-height:410px;background:linear-gradient(145deg,#a8b69e,#758b73 62%,#52644f);color:#49372e;display:flex;align-items:center;justify-content:center}
+.art:before,.art:after{content:"";position:absolute;border:1px solid #f9f0d951;border-radius:50%;width:360px;height:360px;left:-130px;top:-155px}
+.art:after{width:430px;height:430px;left:auto;top:auto;right:-250px;bottom:-210px;box-shadow:0 0 0 25px #f9f0d91a,0 0 0 52px #f9f0d91a}
+.monogram{width:150px;height:150px;display:grid;place-items:center;border:1px solid #fff4d6a0;border-radius:50%;background:linear-gradient(145deg,#f5e7c9cc,#c8c6a3a0);box-shadow:0 12px 35px #39463855,inset 0 0 0 8px #f3e6c533;font-family:Georgia,serif;font-size:57px;letter-spacing:-.08em;padding-right:5px;z-index:1}
+.art-label{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#26362b}
+.content{padding:clamp(24px,4.3vw,54px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+.status{display:flex;align-items:center;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:750;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px #e6a23c80}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.1;margin:14px 0 5px}
+h1{font-size:clamp(29px,4.2vw,53px);white-space:nowrap}
+h2{font-size:clamp(34px,4.5vw,54px)}
+.role{font-size:17px;font-weight:650;color:var(--muted);margin:0}
+.intro{font-size:15px;line-height:1.65;color:var(--muted);margin:18px 0}
+.skills,.links,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.chip{background:var(--chip);border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:650}
+.links{margin-top:23px;padding-top:18px;border-top:1px solid var(--line);width:100%;gap:14px}
+.links a{font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:5px}
+.links a:hover{text-decoration:underline}
+.links svg{width:16px;height:16px}
+.actions{margin-top:22px;gap:10px}
+.btn{border-radius:10px;padding:10px 15px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+.outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.amber{background:linear-gradient(135deg,#f0b953,#e6a23c);color:#352519;border:1px solid #d99a37}
+.btn:hover,.qr-trigger:hover{filter:brightness(.95)}
+.qr-area{display:flex;justify-content:center;margin-top:22px}
+.qr-trigger{border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:8px;border-radius:24px;padding:8px 15px;font-size:12px;font-weight:700}
+.qr-trigger svg{width:16px;height:16px}
+.back .art{background:linear-gradient(145deg,#6a5140,#49372e);color:#fff0d5}
+.back .art-label{color:#f7e7c9}
+.back .monogram{font-size:40px;background:#ffffff16;color:#ffe4ae;box-shadow:inset 0 0 0 8px #ffffff0e}
+.contact{display:grid;gap:9px;font-size:14px;margin:0 0 18px;color:var(--muted)}
+.contact a{text-decoration:underline;text-underline-offset:3px}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:26px;width:min(340px,calc(100% - 32px));box-shadow:var(--shadow);text-align:center}
+dialog::backdrop{background:#211a15a0;backdrop-filter:blur(4px)}
+dialog h2{font-size:30px;margin:0 0 8px}
+dialog p{color:var(--muted);font-size:13px}
+#qrCanvas{width:220px;height:220px;max-width:100%;image-rendering:pixelated;border-radius:8px}
+.dialog-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.close{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--muted);font-size:13px}
+#notice{min-height:18px}
+@media(max-width:720px){
+.shell{width:min(480px,calc(100% - 28px));padding:20px 0 32px}
+header{margin-bottom:30px}
+.face{grid-template-columns:1fr;border-radius:20px}
+.art{min-height:170px}
+.monogram{width:92px;height:92px;font-size:36px}
+.art-label{bottom:9px;font-size:8px}
+.content{padding:23px 20px}
+h1{font-size:clamp(26px,7.5vw,38px)}
+.intro{margin:14px 0}
+.links{margin-top:17px;padding-top:14px}
+.actions{margin-top:17px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 0 1 8.5 4a9 9 0 1 0 11.5 11.5Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7m0-10v.1M12 17v-7m0 3c0-4 5-4 5 0v4"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-3m12 5v-4c0-1-.3-2-1-2.5 4-.5 7-2 7-6 0-2-1-3-2-4 .3-1 .3-2-.2-3-2 0-3 1-4 2a14 14 0 0 0-6 0C7.8 3.5 6.5 2.5 5 2.5c-.5 1-.5 2-.2 3C3.7 6.5 3 8 3 9.5c0 4 3 5.5 7 6-.7.5-1 1.5-1 2.5v3"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3m-6 3h3m3-3v4h-3"/></symbol>
+</svg>
+<div class="shell">
+<header>
+<div class="brand"><span class="mark">AD</span> Developer profile</div>
+<button class="theme" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="slider"></span><span><svg><use href="#sun"/></svg></span><span><svg><use href="#moon"/></svg></span></button>
+</header>
+<main>
+<div class="scene">
+<div class="card" id="card">
+<section class="face front" id="front">
+<div class="art"><div class="monogram" aria-hidden="true">AD</div>
+
+</div>
+<div class="content">
+<div class="status"><span class="dot"></span> Engineering profile</div>
+<h1>Abhishek Dunakhe</h1>
+<p class="role">Software Engineer</p>
+<p class="intro">I build thoughtful web experiences with modern JavaScript, from responsive interfaces to reliable server-side applications.</p>
+<div class="skills" aria-label="Skills"><span class="chip">React JS</span><span class="chip">Next JS</span><span class="chip">Node JS</span><span class="chip">Express JS</span></div>
+<nav class="links" aria-label="Contact links">
+<a href="mailto:?subject=Hello%20Abhishek%20Dunakhe"><svg><use href="#mail"/></svg>Email</a>
+<a href="https://www.linkedin.com/search/results/people/?keywords=Abhishek%20Dunakhe" target="_blank" rel="noopener noreferrer"><svg><use href="#linkedin"/></svg>LinkedIn</a>
+<a href="https://github.com/search?q=Abhishek+Dunakhe&amp;type=users" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>GitHub</a>
+</nav>
+<div class="actions"><a class="btn outline" href="./resume.pdf" download>Download Resume</a><button class="btn amber" id="flip" type="button">Flip to Know More ↗</button></div>
+</div>
+</section>
+<section class="face back" id="back" inert aria-hidden="true">
+<div class="art"><div class="monogram" aria-hidden="true">&lt;/&gt;</div><div class="art-label">Behind the profile</div></div>
+<div class="content">
+<div class="status"><span class="dot"></span> Developer notes</div>
+<h2>About Me</h2>
+<p class="intro">I’m Abhishek, a software engineer working across the JavaScript stack. I enjoy building clean interfaces, reusable components and practical backend services.</p>
+<div class="contact"><span>Role · Software Engineer</span><a href="mailto:?subject=Hello%20Abhishek%20Dunakhe">Contact by email</a><a href="https://www.linkedin.com/search/results/people/?keywords=Abhishek%20Dunakhe" target="_blank" rel="noopener noreferrer">Find on LinkedIn</a><a href="https://github.com/search?q=Abhishek+Dunakhe&amp;type=users" target="_blank" rel="noopener noreferrer">Find on GitHub</a></div>
+<button class="btn amber" id="unflip" type="button">← Back to Profile</button>
+</div>
+</section>
+</div>
+</div>
+<div class="qr-area"><button class="qr-trigger" id="openQr" type="button"><svg><use href="#qr"/></svg> My Profile QR</button></div>
+</main>
+</div>
+<dialog id="qrDialog">
+<h2>My Profile QR</h2>
+<p>Scan to view this profile.</p>
+<canvas id="qrCanvas" width="450" height="450" aria-label="Profile QR code"></canvas>
+<div class="dialog-actions"><button class="btn amber" id="downloadQr">Download</button><button class="btn outline" id="shareQr">Share</button></div>
+<p id="notice" role="status"></p>
+<button class="close" id="closeQr">Close</button>
+</dialog>
+<script>
+const root=document.documentElement, theme=document.getElementById('theme');
+function setTheme(mode){
+ root.dataset.theme=mode;
+ theme.setAttribute('aria-pressed',String(mode==='dark'));
+ theme.setAttribute('aria-label','Switch to '+(mode==='dark'?'light':'dark')+' mode');
+ try{localStorage.setItem('profile-theme',mode)}catch(e){}
+}
+let saved;try{saved=localStorage.getItem('profile-theme')}catch(e){}
+setTheme(saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+theme.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+const card=document.getElementById('card'),front=document.getElementById('front'),back=document.getElementById('back');
+function flipCard(isBack){
+ card.classList.toggle('flipped',isBack);
+ front.inert=isBack;back.inert=!isBack;
+ front.setAttribute('aria-hidden',String(isBack));back.setAttribute('aria-hidden',String(!isBack));
+ (isBack?document.getElementById('unflip'):document.getElementById('flip')).focus({preventScroll:true});
+}
+document.getElementById('flip').onclick=()=>flipCard(true);
+document.getElementById('unflip').onclick=()=>flipCard(false);
+// QR version 5, level L, byte mode, mask 0. All encoding runs locally.
+function drawQR(text,canvas){
+ const bytes=[...new TextEncoder().encode(text)];
+ if(bytes.length>106) throw Error('QR content too long');
+ const bits=[];
+ function put(v,n){for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)}
+ put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));
+ for(let i=0,n=Math.min(4,864-bits.length);i<n;i++)bits.push(0);
+ while(bits.length%8)bits.push(0);
+ let data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>(a<<1)|b,0));
+ for(let p=0;data.length<108;p++)data.push(p%2?17:236);
+ function mul(a,b){let r=0;while(b){if(b&1)r^=a;b>>=1;a<<=1;if(a&256)a^=285}return r}
+ let gen=[1],power=1;
+ for(let i=0;i<26;i++){let next=Array(gen.length+1).fill(0);gen.forEach((v,j)=>{next[j]^=v;next[j+1]^=mul(v,power)});gen=next;power=mul(power,2)}
+ let rem=Array(26).fill(0);
+ for(const b of data){let factor=b^rem.shift();rem.push(0);for(let j=0;j<26;j++)rem[j]^=mul(gen[j+1],factor)}
+ const stream=[];for(const b of [...data,...rem])for(let i=7;i>=0;i--)stream.push((b>>>i)&1);
+ const n=37,m=Array.from({length:n},()=>Array(n).fill(null));
+ function set(x,y,v){if(x>=0&&y>=0&&x<n&&y<n)m[y][x]=!!v}
+ for(const [cx,cy] of [[3,3],[33,3],[3,33]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){let d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!==2&&d!==4)}
+ for(let i=8;i<n-8;i++){set(i,6,i%2===0);set(6,i,i%2===0)}
+ for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(30+x,30+y,Math.max(Math.abs(x),Math.abs(y))!==1);
+ const fmt=0x77c4,bit=i=>(fmt>>>i)&1;
+ for(let i=0;i<=5;i++)set(8,i,bit(i));
+ set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+ for(let i=9;i<15;i++)set(14-i,8,bit(i));
+ for(let i=0;i<8;i++)set(n-1-i,8,bit(i));
+ for(let i=8;i<15;i++)set(8,n-15+i,bit(i));
+ set(8,n-8,true);
+ let k=0;
+ for(let right=n-1;right>=1;right-=2){if(right===6)right=5;
+  for(let v=0;v<n;v++){let y=((right+1)&2)===0?n-1-v:v;
+   for(let j=0;j<2;j++){let x=right-j;if(m[y][x]===null){let b=k<stream.length?stream[k]:0;k++;set(x,y,b^((x+y)%2===0?1:0))}}
+  }
+ }
+ const ctx=canvas.getContext('2d'),scale=10,quiet=4;
+ canvas.width=canvas.height=(n+quiet*2)*scale;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#16120f';
+ m.forEach((row,y)=>row.forEach((v,x)=>{if(v)ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale)}));
+}
+const dialog=document.getElementById('qrDialog'),canvas=document.getElementById('qrCanvas'),notice=document.getElementById('notice');
+let qrText='';
+document.getElementById('openQr').onclick=()=>{
+ const url=location.href.split('#')[0];
+ qrText=/^https?:/.test(url)&&new TextEncoder().encode(url).length<=106?url:'Abhishek Dunakhe | Software Engineer | React JS, Next JS, Node JS, Express JS';
+ drawQR(qrText,canvas);
+ dialog.querySelector('p').textContent=qrText===url?'Scan to view this profile.':'Scan for profile details.';
+ notice.textContent='';dialog.showModal();
+};
+document.getElementById('closeQr').onclick=()=>dialog.close();
+document.getElementById('downloadQr').onclick=()=>{
+ const a=document.createElement('a');a.download='abhishek-profile-qr.png';a.href=canvas.toDataURL('image/png');a.click();
+};
+document.getElementById('shareQr').onclick=async()=>{
+ try{
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  const file=new File([blob],'abhishek-profile-qr.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My Profile QR'});return}
+  if(navigator.share){await navigator.share({title:'Abhishek Dunakhe',text:qrText});return}
+  if(navigator.clipboard){await navigator.clipboard.writeText(qrText);notice.textContent='Profile details copied.';return}
+  notice.textContent='Sharing is unavailable in this browser. Download the QR instead.';
+ }catch(e){if(e.name!=='AbortError')notice.textContent='Sharing is unavailable. You can download the QR.'}
+};
+</script>
+</body>
+</html>
